@@ -18,7 +18,7 @@ app.add_middleware(
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL_NAME = "llama-3.1-8b-instant"
+MODEL_NAME = "llama-3.3-70b-versatile"
 
 SYSTEM_INSTRUCTION = (
     "Sen öğrencilere akademik erteleme ve çalışma alışkanlıkları konusunda destek olan "
