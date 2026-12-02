@@ -74,7 +74,7 @@ async def chat(req: ChatRequest):
         "model": MODEL_NAME,
         "messages": messages,
         "temperature": 0.7,
-        "max_tokens": 180,
+        "max_tokens": 320,
     }
 
     headers = {
