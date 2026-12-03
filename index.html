@@ -1,225 +1,402 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akran Mentörü</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akran Mentörü</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-        body {
-            background: #f3f5f9;
-            color: #1e293b;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 12px;
-        }
+    body {
+      background: #f3f5f9;
+      color: #1e293b;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
 
-        .chat-container {
-            width: 100%;
-            max-width: 720px;
-            height: 92vh;
-            max-height: 820px;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
-        }
+    /* Giriş Ekranı Kartı */
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
 
-        .chat-header {
-            padding: 16px 20px;
-            background: #0f172a;
-            color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .login-header {
+      padding: 20px 22px;
+      background: #0f172a;
+      color: #ffffff;
+    }
 
-        .chat-header h1 {
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
+    .login-header h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
 
-        .chat-header span {
-            font-size: 0.78rem;
-            color: #94a3b8;
-        }
+    .login-header p {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
 
-        .messages {
-            flex: 1;
-            padding: 18px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background: #f8fafc;
-        }
+    .login-form {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        .message {
-            max-width: 82%;
-            padding: 12px 15px;
-            border-radius: 14px;
-            line-height: 1.45;
-            font-size: 0.95rem;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-        .message.bot {
-            align-self: flex-start;
-            background: #e2e8f0;
-            color: #0f172a;
-            border-bottom-left-radius: 4px;
-        }
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
 
-        .message.user {
-            align-self: flex-end;
-            background: #2563eb;
-            color: #ffffff;
-            border-bottom-right-radius: 4px;
-        }
+    .field-group input {
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
 
-        .message.error {
-            align-self: flex-start;
-            background: #fee2e2;
-            color: #991b1b;
-            border: 1px solid #fecaca;
-            border-bottom-left-radius: 4px;
-        }
+    .field-group input:focus {
+      border-color: #2563eb;
+    }
 
-        .status {
-            padding: 6px 18px;
-            font-size: 0.8rem;
-            color: #64748b;
-            background: #ffffff;
-            border-top: 1px solid #f1f5f9;
-            min-height: 28px;
-            display: flex;
-            align-items: center;
-        }
+    #loginBtn {
+      margin-top: 6px;
+      padding: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-        .input-area {
-            padding: 12px 16px;
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            gap: 10px;
-        }
+    #loginBtn:hover {
+      background: #1d4ed8;
+    }
 
-        #messageInput {
-            flex: 1;
-            padding: 12px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            outline: none;
-        }
+    /* Sohbet Ekranı (Başlangıçta gizli) */
+    .chat-container {
+      width: 100%;
+      max-width: 720px;
+      height: 100%;
+      max-height: 820px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
 
-        #messageInput:focus {
-            border-color: #2563eb;
-        }
+    .chat-header {
+      padding: 14px 18px;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-        #sendBtn {
-            padding: 0 18px;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
+    .chat-header h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
 
-        #sendBtn:disabled {
-            background: #93c5fd;
-            cursor: not-allowed;
-        }
-    </style>
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #secretHint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #secretBtn {
+      display: none;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      cursor: pointer;
+    }
+
+    #secretBtn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .message {
+      max-width: 82%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      line-height: 1.45;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .message.bot {
+      align-self: flex-start;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: #2563eb;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.error {
+      align-self: flex-start;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-bottom-left-radius: 4px;
+    }
+
+    .status {
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: #64748b;
+      background: #ffffff;
+      border-top: 1px solid #f1f5f9;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-area {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 10px;
+    }
+
+    #messageInput {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    #messageInput:focus {
+      border-color: #2563eb;
+    }
+
+    #sendBtn {
+      padding: 0 18px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    #sendBtn:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="chat-container">
-        <div class="chat-header">
-            <h1>Akran Mentörü</h1>
-            <span>Çalışma &amp; Odak Desteği</span>
-        </div>
+  <!-- Giriş Ekranı -->
+  <div id="loginScreen" class="login-card">
+    <div class="login-header">
+      <h2>Akran Mentörü</h2>
+      <p>Devam etmek için bilgilerini gir</p>
+    </div>
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="field-group">
+        <label for="fullName">Ad Soyad</label>
+        <input id="fullName" type="text" placeholder="Örn: Ahmet Yılmaz" autocomplete="off" />
+      </div>
+      <div class="field-group">
+        <label for="userEmail">E-posta Adresi</label>
+        <input id="userEmail" type="email" placeholder="ornek@eposta.com" autocomplete="off" />
+      </div>
+      <button id="loginBtn" type="submit">Giriş Yap</button>
+    </form>
+  </div>
 
-        <div id="messages" class="messages">
-            <div class="message bot">Merhaba! Ben akran mentörün. Bugün ders çalışırken takıldığın yer neresi?</div>
-        </div>
-
-        <div id="status" class="status">Hazır</div>
-
-        <form id="chatForm" class="input-area">
-            <input id="messageInput" type="text" placeholder="Mesajını yaz..." autocomplete="off" required />
-            <button id="sendBtn" type="submit">Gönder</button>
-        </form>
+  <!-- Sohbet Ekranı -->
+  <div id="chatScreen" class="chat-container">
+    <div class="chat-header">
+      <h1>Akran Mentörü</h1>
+      <div class="header-right">
+        <button id="secretBtn" type="button" title="Gizli düğme: Sohbeti sıfırla">
+          ✨ Sohbeti Sıfırla
+        </button>
+        <span id="secretHint">Çalışma &amp; Odak Desteği</span>
+      </div>
     </div>
 
-    <script>
-        const chatForm = document.getElementById("chatForm");
-        const messageInput = document.getElementById("messageInput");
-        const sendBtn = document.getElementById("sendBtn");
-        const messagesDiv = document.getElementById("messages");
-        const statusDiv = document.getElementById("status");
+    <div id="messages" class="messages">
+      <div class="message bot">Merhaba! Ben akran mentörün. Bugün ders çalışırken takıldığın yer neresi?</div>
+    </div>
 
-        function appendMessage(text, type = "bot") {
-            const div = document.createElement("div");
-            div.className = `message ${type}`;
-            div.textContent = text;
-            messagesDiv.appendChild(div);
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        }
+    <div id="status" class="status">Hazır</div>
 
-        chatForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const text = messageInput.value.trim();
-            if (!text) return;
+    <form id="chatForm" class="input-area">
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Mesajını yaz..."
+        autocomplete="off"
+        required
+      />
+      <button id="sendBtn" type="submit">Gönder</button>
+    </form>
+  </div>
 
-            appendMessage(text, "user");
-            messageInput.value = "";
-            messageInput.disabled = true;
-            sendBtn.disabled = true;
-            statusDiv.textContent = "Akran mentörü düşünüyor...";
+  <script>
+    const loginScreen = document.getElementById("loginScreen");
+    const loginForm = document.getElementById("loginForm");
+    const chatScreen = document.getElementById("chatScreen");
 
-            try {
-                const res = await fetch("/chat", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ message: text })
-                });
+    const chatForm = document.getElementById("chatForm");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const messagesDiv = document.getElementById("messages");
+    const statusDiv = document.getElementById("status");
+    const secretHint = document.getElementById("secretHint");
+    const secretBtn = document.getElementById("secretBtn");
 
-                const data = await res.json().catch(() => ({}));
+    const history = [];
+    let tapCount = 0;
+    let tapTimer = null;
 
-                if (!res.ok) {
-                    const detail = data.detail || `HTTP ${res.status} hatası`;
-                    appendMessage(`Bağlantı/sunucu hatası kanka: ${detail}`, "error");
-                    statusDiv.textContent = "Hata oluştu";
-                } else {
-                    appendMessage(data.reply || "Yanıt boş geldi.", "bot");
-                    statusDiv.textContent = "Hazır";
-                }
-            } catch (err) {
-                appendMessage(`Bağlantı hatası oluştu kanka (${err.message}).`, "error");
-                statusDiv.textContent = "Bağlantı hatası";
-            } finally {
-                messageInput.disabled = false;
-                sendBtn.disabled = false;
-                messageInput.focus();
-            }
+    // Giriş Yap butonuna basınca hiçbir yere veri göndermeden sohbeti açar
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loginScreen.style.display = "none";
+      chatScreen.style.display = "flex";
+      messageInput.focus();
+    });
+
+    // Sağ üstteki "Çalışma & Odak Desteği" yazısına 3 kez tıklanınca gizli düğmeyi açar
+    secretHint.addEventListener("click", () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 900);
+
+      if (tapCount >= 3) {
+        tapCount = 0;
+        const isVisible = secretBtn.style.display === "inline-block";
+        secretBtn.style.display = isVisible ? "none" : "inline-block";
+      }
+    });
+
+    // Gizli düğmeye basınca sohbeti sıfırlar
+    secretBtn.addEventListener("click", () => {
+      history.length = 0;
+      messagesDiv.innerHTML = "";
+      appendMessage("Gizli düğme bulundu! ✨ Yeni sayfa açtık; bugün hangi konuda ilerlemek istersin?", "bot");
+      statusDiv.textContent = "Sohbet sıfırlandı";
+      secretBtn.style.display = "none";
+    });
+
+    function appendMessage(text, type = "bot") {
+      const div = document.createElement("div");
+      div.className = `message ${type}`;
+      div.textContent = text;
+      messagesDiv.appendChild(div);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, "user");
+      messageInput.value = "";
+      messageInput.disabled = true;
+      sendBtn.disabled = true;
+      statusDiv.textContent = "Akran mentörü düşünüyor...";
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            history: history
+          })
         });
-    </script>
-</body>
 
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          const detail = data.detail || `HTTP ${res.status} hatası`;
+          appendMessage(`Hata oluştu kanka: ${detail}`, "error");
+          statusDiv.textContent = "Hata oluştu";
+        } else {
+          const reply = data.reply || "Yanıt boş geldi.";
+          appendMessage(reply, "bot");
+          history.push({ role: "user", content: text });
+          history.push({ role: "assistant", content: reply });
+          statusDiv.textContent = "Hazır";
+        }
+      } catch (err) {
+        appendMessage(`Bağlantı hatası oluştu kanka (${err.message}).`, "error");
+        statusDiv.textContent = "Bağlantı hatası";
+      } finally {
+        messageInput.disabled = false;
+        sendBtn.disabled = false;
+        messageInput.focus();
+      }
+    });
+  </script>
+</body>
 </html>
